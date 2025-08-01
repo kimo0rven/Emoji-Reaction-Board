@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Emoji Reaction Board</title>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div data-id="1"></div>
+            <div data-id="2"></div>
+            <div data-id="3"></div>
+            <div data-id="4"></div>
+            <div data-id="5"></div>
+            <div data-id="6"></div>
+            <div data-id="7"></div>
+            <div data-id="8"></div>
+            <div data-id="9"></div>
+        </div>
+
+        <div class="emoji">
+            <div>☀️</div>
+            <div>🔥</div>
+            <div>🦖</div>
+            <div>💀</div>
+            <div>🤙🏻</div>
+        </div>
+    </main>
+</body>
+
+<script>
+    let cellEmoji = ["", "", "", "", "", "", "", "", ""]
+
+    function emojify(pos) {
+        pos = pos - 1;
+
+        if(cellEmoji[pos] == "") {
+            x = document.querySelector(`data-id-${pos + 1}`);
+            console.log(x);
+        }
+    }
+
+    document.querySelectorAll("[data-id]").forEach((x) => {
+        const pos = x.attributes['data-id'].value;
+        x.addEventListener('click', emojify(pos));
+    })
+
+
+</script>
+</html>
