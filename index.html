@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css">
     <title>Emoji Reaction Board</title>
+
 </head>
+
 <body>
     <main>
         <div class="container">
@@ -20,7 +22,7 @@
             <div data-id="9"></div>
         </div>
 
-        <div class="emoji">
+        <div class="emoji-bar">
             <div>☀️</div>
             <div>🔥</div>
             <div>🦖</div>
@@ -28,25 +30,39 @@
             <div>🤙🏻</div>
         </div>
     </main>
+
+    <script>
+        let selectedEmoji = "";
+
+        document.querySelectorAll(".emoji-bar div").forEach((btn) => {
+        btn.addEventListener("click", () => {
+
+            if (btn.textContent === selectedEmoji) {
+            selectedEmoji = "";
+            } else {
+            selectedEmoji = btn.textContent;
+            }
+
+            document
+            .querySelectorAll(".emoji-bar div")
+            .forEach((b) => b.classList.remove("selected"));
+            if (selectedEmoji) {
+            btn.classList.add("selected");
+            }
+        });
+        });
+
+        document.querySelectorAll(".container div").forEach((cell) => {
+        cell.addEventListener("click", () => {
+            if (!selectedEmoji) return;
+
+            if (cell.textContent === selectedEmoji) {
+            cell.textContent = "";
+            } else {
+            cell.textContent = selectedEmoji;
+            }
+        });
+        });
+    </script>
 </body>
-
-<script>
-    let cellEmoji = ["", "", "", "", "", "", "", "", ""]
-
-    function emojify(pos) {
-        pos = pos - 1;
-
-        if(cellEmoji[pos] == "") {
-            x = document.querySelector(`data-id-${pos + 1}`);
-            console.log(x);
-        }
-    }
-
-    document.querySelectorAll("[data-id]").forEach((x) => {
-        const pos = x.attributes['data-id'].value;
-        x.addEventListener('click', emojify(pos));
-    })
-
-
-</script>
 </html>
